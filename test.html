@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test chenillard</title>
+    <style>
+        #prog {
+            font-family: monospace;
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="logiciel-block">
+    <h2 id="prog" style="margin:20px 0px;">Programmation</h2>
+    <p>Visual Studio</p>
+    <p>Qtcreatore</p>
+    <p>Contrôle experience</p>
+    <p>Quartus</p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const titre = document.getElementById("prog");
+    const mot = "Programmation";
+    let interval;
+
+    titre.addEventListener("mouseenter", () => {
+        const longueur = mot.length;
+        let position = 0; // position du "1"
+
+        interval = setInterval(() => {
+            let binaire = "";
+
+            for (let i = 0; i < longueur; i++) {
+                binaire += (i === position) ? "1" : "0";
+            }
+
+            titre.textContent = binaire;
+
+            // déplacement du "1"
+            position = (position + 1) % longueur;
+
+        }, 80);
+
+        // arrêt après 3 secondes
+        setTimeout(() => {
+            clearInterval(interval);
+            titre.textContent = mot;
+        }, 3000);
+    });
+
+    titre.addEventListener("mouseleave", () => {
+        clearInterval(interval);
+        titre.textContent = mot;
+    });
+});
+</script>
+
+</body>
+</html>
